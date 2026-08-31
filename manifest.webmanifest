@@ -1,0 +1,25 @@
+{
+  "name": "Quadra — Organizador de vôlei",
+  "short_name": "Quadra",
+  "description": "Check-in, sorteio equilibrado de times, placar digital e histórico das partidas.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F6EFE4",
+  "theme_color": "#F6EFE4",
+  "categories": ["sports", "utilities"],
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Check-in de hoje", "short_name": "Check-in", "url": "./index.html#/checkin" },
+    { "name": "Sortear times", "short_name": "Sorteio", "url": "./index.html#/sorteio" },
+    { "name": "Placar", "short_name": "Placar", "url": "./index.html#/placar" }
+  ]
+}

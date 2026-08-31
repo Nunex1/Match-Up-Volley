@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+<title>Quadra — Organizador de vôlei</title>
+<meta name="description" content="Organize jogos de vôlei recreativo: check-in, sorteio equilibrado de times, placar digital e histórico completo.">
+<meta name="theme-color" content="#F6EFE4">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Quadra">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="css/app.css">
+<script>
+/* Aplica o tema salvo antes da primeira pintura.
+   O banco (IndexedDB) é assíncrono demais para isso, então o tema fica
+   espelhado em localStorage por store.js. Sem este bloco, quem usa o tema
+   claro vê um flash escuro a cada abertura. */
+(function () {
+  try {
+    var t = localStorage.getItem('quadra:theme');
+    if (t === 'light' || t === 'dark') {
+      document.documentElement.setAttribute('data-theme', t);
+      document.querySelector('meta[name="theme-color"]')
+        .setAttribute('content', t === 'light' ? '#F6EFE4' : '#211A14');
+    }
+  } catch (e) {}
+})();
+</script>
+</head>
+<body class="is-loading">
+
+<div id="app">
+  <header class="topbar" id="topbar"></header>
+  <main class="view" id="view">
+    <div class="empty">
+      <p>Carregando…</p>
+    </div>
+  </main>
+  <nav class="bottomnav" id="nav" aria-label="Navegação principal"></nav>
+</div>
+
+<div class="toast-wrap" id="toasts"></div>
+
+<!-- Conexão com o banco: SDK, configuração, cliente, tradução e serviços -->
+<script src="vendor/supabase.js"></script>
+<script src="js/data/config.js"></script>
+
+<!-- Núcleo: banco, regras de negócio e utilitários -->
+<script src="js/core/db.js"></script>
+<script src="js/core/format.js"></script>
+<script src="js/core/levels.js"></script>
+<script src="js/core/draw.js"></script>
+
+<!-- Camada de dados: cliente Supabase, tradutor e serviços -->
+<script src="js/data/client.js"></script>
+<script src="js/data/workspace.js"></script>
+<script src="js/data/mapper.js"></script>
+<script src="js/services/playerService.js"></script>
+<script src="js/services/sessionService.js"></script>
+<script src="js/services/attendanceService.js"></script>
+<script src="js/services/drawService.js"></script>
+<script src="js/services/matchService.js"></script>
+<script src="js/services/scoreService.js"></script>
+<script src="js/services/settingsService.js"></script>
+<script src="js/data/repo.js"></script>
+
+<script src="js/core/store.js"></script>
+<script src="js/core/stats.js"></script>
+
+<!-- Interface: componentes e navegação -->
+<script src="js/ui/icons.js"></script>
+<script src="js/ui/ui.js"></script>
+<script src="js/ui/router.js"></script>
+<script src="js/ui/pwa.js"></script>
+
+<!-- Telas -->
+<script src="js/views/auth.js"></script>
+<script src="js/views/workspaces.js"></script>
+<script src="js/views/home.js"></script>
+<script src="js/views/players.js"></script>
+<script src="js/views/checkin.js"></script>
+<script src="js/views/sorteio.js"></script>
+<script src="js/views/placar.js"></script>
+<script src="js/views/historico.js"></script>
+<script src="js/views/calendario.js"></script>
+<script src="js/views/estatisticas.js"></script>
+<script src="js/views/config.js"></script>
+
+<script src="js/app.js"></script>
+</body>
+</html>
